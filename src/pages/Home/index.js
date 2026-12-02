@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Card } from '../Card';
-import styles from './Catalog.module.scss';
+import { Card } from '../../components/Card';
+import styles from './Home.module.scss';
 
-export function Catalog({ sneakers, addToCart, isFavorite, toggleFavorite }) {
+export function Home({ sneakers, addToCart, isFavorite, toggleFavorite }) {
   const [searchValue, setSearchValue] = useState('');
 
   const filteredSneakers = sneakers.filter(item =>

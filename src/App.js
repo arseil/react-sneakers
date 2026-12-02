@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router';
 
 import { Header } from './components/Header';
 import { Cart } from './components/Cart';
-import { Catalog } from './components/Catalog';
+import { Home } from './pages/Home';
+import { Favorites } from './pages/Favorites';
 import { ErrorToast } from './components/ErrorToast/ErrorToast';
 
 import { useCart } from './hooks/useCart';
@@ -27,6 +29,8 @@ export function App() {
   } = useCart();
 
   const {
+    favoriteIds,
+    isLoading: isFavoritesLoading,
     isFavorite,
     toggleFavorite,
     loadError: favoritesLoadError,
@@ -78,14 +82,37 @@ export function App() {
           />
         )}
 
-        <Header toggleCart={toggleCart} total={total} />
+        <Header toggleCart={toggleCart} total={total} favoriteCount={favoriteIds.length} />
 
-        <Catalog
-          sneakers={sneakers}
-          addToCart={addToCart}
-          isFavorite={isFavorite}
-          toggleFavorite={toggleFavorite}
-        />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                sneakers={sneakers}
+                addToCart={addToCart}
+                isFavorite={isFavorite}
+                toggleFavorite={toggleFavorite}
+              />
+            }
+          />
+
+          <Route
+            path="/favorites"
+            element={
+              <Favorites
+                sneakers={sneakers}
+                favoriteIds={favoriteIds}
+                isLoading={isFavoritesLoading}
+                addToCart={addToCart}
+                isFavorite={isFavorite}
+                toggleFavorite={toggleFavorite}
+              />
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </div>
     </>
   );
