@@ -52,17 +52,13 @@ export function App() {
     setIsCartOpen(false);
   };
 
-  if (sneakersError || isLoading) {
+  if (sneakersError) {
     return (
       <>
         <ErrorToast key={errorToast.id} message={errorToast.message} />
 
         <div className={styles.statusScreen}>
-          {sneakersError ? (
-            <h2 className={styles.statusError}>{sneakersError}</h2>
-          ) : (
-            <h2>Loading</h2>
-          )}
+          {sneakersError && <h2 className={styles.statusError}>{sneakersError}</h2>}
         </div>
       </>
     );
@@ -93,6 +89,7 @@ export function App() {
                 addToCart={addToCart}
                 isFavorite={isFavorite}
                 toggleFavorite={toggleFavorite}
+                isLoading={isLoading}
               />
             }
           />

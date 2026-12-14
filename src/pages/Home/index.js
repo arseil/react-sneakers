@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Card } from '../../components/Card';
 import styles from './Home.module.scss';
+import { SkeletonLoader } from '../../components/SkeletonLoader';
 
-export function Home({ sneakers, addToCart, isFavorite, toggleFavorite }) {
+export function Home({ sneakers, addToCart, isFavorite, toggleFavorite, isLoading }) {
   const [searchValue, setSearchValue] = useState('');
 
   const filteredSneakers = sneakers.filter(item =>
@@ -64,10 +65,10 @@ export function Home({ sneakers, addToCart, isFavorite, toggleFavorite }) {
               toggleFavorite={toggleFavorite}
             />
           ))
+        ) : searchValue ? (
+          <div className={styles.emptyState}>Ничего не найдено</div>
         ) : (
-          <div className={styles.emptyState}>
-            {searchValue ? 'Ничего не найдено' : 'Товаров пока нет'}
-          </div>
+          [...Array(10)].map((_, index) => <SkeletonLoader key={index} />)
         )}
       </div>
     </main>

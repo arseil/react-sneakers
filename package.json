@@ -11,6 +11,7 @@
     "axios": "^1.21.1",
     "macro-css": "^1.0.5",
     "react": "^19.3.1",
+    "react-content-loader": "^7.1.2",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
     "react-scripts": "5.0.1",
