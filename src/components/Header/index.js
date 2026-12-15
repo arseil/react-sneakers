@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import styles from './Header.module.scss';
+import { useContext } from 'react';
+import { AppContext } from '../../contexts/AppContext';
 
-export function Header({ toggleCart, total }) {
+export function Header({ toggleCart }) {
+  const { subtotal } = useContext(AppContext);
+
   return (
     <header className={styles.header}>
       <Link to="/">
@@ -19,7 +23,7 @@ export function Header({ toggleCart, total }) {
         <button type="button" className={styles.cartButton} onClick={toggleCart}>
           <img className={styles.cartIcon} src="/img/cart.svg" alt="" width={18} height={18} />
 
-          <span>{total || '0.00'} руб.</span>
+          <span>{subtotal || '0.00'} руб.</span>
         </button>
         <Link to="/favorites">
           <img

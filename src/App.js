@@ -22,6 +22,8 @@ export function App() {
 
   const {
     cartItems,
+    subtotal,
+    tax,
     total,
     loadError: cartLoadError,
     actionError,
@@ -68,7 +70,7 @@ export function App() {
   }
 
   return (
-    <AppContext value={{ sneakers, cartItems, favoriteIds, onCartClose }}>
+    <AppContext value={{ sneakers, cartItems, favoriteIds, onCartClose, subtotal, tax, total }}>
       <ErrorToast key={errorToast.id} message={errorToast.message} />
 
       <div className={styles.wrapper}>
@@ -76,13 +78,12 @@ export function App() {
           <Cart
             onCartClose={onCartClose}
             removeFromCart={removeFromCart}
-            total={total}
             checkout={checkout}
             isCheckingOut={isCheckingOut}
           />
         )}
 
-        <Header toggleCart={toggleCart} total={total} favoriteCount={favoriteIds.length} />
+        <Header toggleCart={toggleCart} favoriteCount={favoriteIds.length} />
 
         <Routes>
           <Route

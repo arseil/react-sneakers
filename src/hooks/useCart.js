@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getCart, addCartItem, removeCartItem, createOrder, clearCart } from '../services/shopApi';
+import { calculateOrderSummary } from '../utils/calculateOrderSummary';
 
 export function useCart() {
   const [cartItems, setCartItems] = useState([]);
@@ -7,6 +8,7 @@ export function useCart() {
   const [loadError, setLoadError] = useState('');
   const [actionError, setActionError] = useState('');
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const { subtotal, tax, total } = calculateOrderSummary(cartItems);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -98,10 +100,10 @@ export function useCart() {
     }
   };
 
-  const total = cartItems.reduce((sum, item) => sum + Number(item.price), 0);
-
   return {
     cartItems,
+    subtotal,
+    tax,
     total,
     isLoading,
     loadError,

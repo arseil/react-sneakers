@@ -1,3 +1,4 @@
+import { calculateOrderSummary } from '../utils/calculateOrderSummary';
 import { supabase } from './supabaseClient';
 
 export const getSneakers = async signal => {
@@ -99,11 +100,7 @@ export const createOrder = async cartItems => {
     imageUrl: item.imageUrl,
   }));
 
-  const subtotal = items.reduce((sum, item) => sum + item.price, 0);
-
-  const tax = Number((subtotal * 0.05).toFixed(2));
-
-  const total = Number((subtotal + tax).toFixed(2));
+  const { subtotal, tax, total } = calculateOrderSummary(cartItems);
 
   const { data, error } = await supabase
     .from('orders')

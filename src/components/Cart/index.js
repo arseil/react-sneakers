@@ -4,13 +4,10 @@ import { useContext, useState } from 'react';
 import { AppContext } from '../../contexts/AppContext';
 import { Info } from '../Info';
 
-export function Cart({ removeFromCart, total, checkout, isCheckingOut }) {
-  const { cartItems, onCartClose } = useContext(AppContext);
+export function Cart({ removeFromCart, checkout, isCheckingOut }) {
+  const { cartItems, onCartClose, subtotal, tax, total } = useContext(AppContext);
   const [isOrderSuccess, setIsOrderSuccess] = useState(false);
   const [orderId, setOrderId] = useState(null);
-
-  const tax = Number((total * 0.05).toFixed(2));
-  const totalWithTax = total + tax;
 
   const onCheckout = async () => {
     const id = await checkout();
@@ -42,6 +39,7 @@ export function Cart({ removeFromCart, total, checkout, isCheckingOut }) {
             title={'Заказ оформлен!'}
             description={`Ваш заказ #${orderId} скоро будет передан курьерской доставке`}
             imageUrl={'img/complite-order.svg'}
+            type={'COMPLITE_ORDER'}
           />
         ) : cartItems.length > 0 ? (
           <>
@@ -63,7 +61,7 @@ export function Cart({ removeFromCart, total, checkout, isCheckingOut }) {
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Сумма без налога:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{total || '0.00'} руб.</b>
+                  <b>{subtotal || '0.00'} руб.</b>
                 </li>
 
                 <li className={cartStyles.cartSummaryRow}>
@@ -75,7 +73,7 @@ export function Cart({ removeFromCart, total, checkout, isCheckingOut }) {
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Итого:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{totalWithTax || '0.00'} руб.</b>
+                  <b>{total || '0.00'} руб.</b>
                 </li>
               </ul>
 
