@@ -1,0 +1,28 @@
+.infoWrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.info {
+  text-align: center;
+}
+
+.infoTitle {
+  margin: 0;
+}
+
+.infoImage {
+  margin-bottom: 20px;
+}
+
+.infoDescription {
+  width: 280px;
+  max-width: 100%;
+  line-height: 24px;
+  opacity: 0.6;
+  margin-left: auto;
+  margin-right: auto;
+}

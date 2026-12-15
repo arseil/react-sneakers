@@ -1,15 +1,11 @@
+import { useContext } from 'react';
 import { Card } from '../../components/Card';
 
 import styles from './Favorites.module.scss';
+import { AppContext } from '../../contexts/AppContext';
 
-export function Favorites({
-  sneakers,
-  favoriteIds,
-  isLoading,
-  addToCart,
-  isFavorite,
-  toggleFavorite,
-}) {
+export function Favorites({ isLoading, addToCart, isFavorite, toggleFavorite }) {
+  const { sneakers, favoriteIds } = useContext(AppContext);
   const favoriteSneakers = sneakers.filter(item => favoriteIds.includes(item.id));
 
   return (

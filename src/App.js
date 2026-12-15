@@ -13,6 +13,7 @@ import { useErrorToast } from './hooks/useErrorToast';
 import { useFavorites } from './hooks/useFavorites';
 
 import styles from './App.module.scss';
+import { AppContext } from './contexts/AppContext';
 
 export function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -24,8 +25,10 @@ export function App() {
     total,
     loadError: cartLoadError,
     actionError,
+    isCheckingOut,
     addToCart,
     removeFromCart,
+    checkout,
   } = useCart();
 
   const {
@@ -65,16 +68,17 @@ export function App() {
   }
 
   return (
-    <>
+    <AppContext value={{ sneakers, cartItems, favoriteIds, onCartClose }}>
       <ErrorToast key={errorToast.id} message={errorToast.message} />
 
       <div className={styles.wrapper}>
         {isCartOpen && (
           <Cart
             onCartClose={onCartClose}
-            cartItems={cartItems}
             removeFromCart={removeFromCart}
             total={total}
+            checkout={checkout}
+            isCheckingOut={isCheckingOut}
           />
         )}
 
@@ -85,7 +89,6 @@ export function App() {
             path="/"
             element={
               <Home
-                sneakers={sneakers}
                 addToCart={addToCart}
                 isFavorite={isFavorite}
                 toggleFavorite={toggleFavorite}
@@ -98,8 +101,6 @@ export function App() {
             path="/favorites"
             element={
               <Favorites
-                sneakers={sneakers}
-                favoriteIds={favoriteIds}
                 isLoading={isFavoritesLoading}
                 addToCart={addToCart}
                 isFavorite={isFavorite}
@@ -111,7 +112,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
-    </>
+    </AppContext>
   );
 }
 

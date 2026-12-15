@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { getCart, addCartItem, removeCartItem } from '../services/shopApi';
+import { getCart, addCartItem, removeCartItem, createOrder, clearCart } from '../services/shopApi';
 
 export function useCart() {
   const [cartItems, setCartItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [actionError, setActionError] = useState('');
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -66,6 +67,37 @@ export function useCart() {
     }
   };
 
+  const checkout = async () => {
+    if (cartItems.length === 0 || isCheckingOut) return null;
+
+    setActionError('');
+    setIsCheckingOut(true);
+
+    let orderId = null;
+
+    try {
+      orderId = await createOrder(cartItems);
+
+      await clearCart();
+
+      setCartItems([]);
+
+      return orderId;
+    } catch (error) {
+      console.error('Ошибка оформления заказа:', error);
+
+      setActionError(
+        orderId
+          ? `Заказ №${orderId} создан, но корзину не удалось очистить.`
+          : 'Не удалось оформить заказ',
+      );
+
+      return orderId;
+    } finally {
+      setIsCheckingOut(false);
+    }
+  };
+
   const total = cartItems.reduce((sum, item) => sum + Number(item.price), 0);
 
   return {
@@ -73,8 +105,10 @@ export function useCart() {
     total,
     isLoading,
     loadError,
+    isCheckingOut,
     actionError,
     addToCart,
     removeFromCart,
+    checkout,
   };
 }

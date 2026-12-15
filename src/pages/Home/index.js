@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Card } from '../../components/Card';
 import styles from './Home.module.scss';
 import { SkeletonLoader } from '../../components/SkeletonLoader';
+import { AppContext } from '../../contexts/AppContext';
 
-export function Home({ sneakers, addToCart, isFavorite, toggleFavorite, isLoading }) {
+export function Home({ addToCart, isFavorite, toggleFavorite }) {
+  const { sneakers } = useContext(AppContext);
   const [searchValue, setSearchValue] = useState('');
 
   const filteredSneakers = sneakers.filter(item =>
