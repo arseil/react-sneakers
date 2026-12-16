@@ -34,7 +34,7 @@ export function Header({ toggleCart }) {
             height={18}
           />
         </Link>
-        <Link to="/profile">
+        <Link to="/orders">
           <img className={styles.userIcon} src="/img/user.svg" alt="user" width={18} height={18} />
         </Link>
       </div>

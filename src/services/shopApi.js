@@ -127,3 +127,17 @@ export const clearCart = async () => {
     throw error;
   }
 };
+
+export const getOrders = async signal => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('id, items, subtotal, tax, total, status, created_at')
+    .order('created_at', { ascending: false })
+    .abortSignal(signal);
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+};

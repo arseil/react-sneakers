@@ -14,6 +14,7 @@ import { useFavorites } from './hooks/useFavorites';
 
 import styles from './App.module.scss';
 import { AppContext } from './contexts/AppContext';
+import { Orders } from './pages/Orders';
 
 export function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -109,6 +110,8 @@ export function App() {
               />
             }
           />
+
+          <Route path="/orders" element={<Orders />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

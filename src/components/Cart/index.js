@@ -59,7 +59,7 @@ export function Cart({ removeFromCart, checkout, isCheckingOut }) {
             <div className={cartStyles.cartFooter}>
               <ul className={cartStyles.cartSummaryList}>
                 <li className={cartStyles.cartSummaryRow}>
-                  <span>Сумма без налога:</span>
+                  <span>Товары:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
                   <b>{subtotal || '0.00'} руб.</b>
                 </li>
