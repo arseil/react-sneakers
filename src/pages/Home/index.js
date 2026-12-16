@@ -23,7 +23,9 @@ export function Home({ addToCart, isFavorite, toggleFavorite }) {
           {searchValue ? `Поиск по запросу: "${searchValue}"` : 'Все кроссовки'}
         </h1>
 
-        <div className={styles.searchBlock}>
+        <div
+          className={`${styles.searchBlock} ${!filteredSneakers.length && styles.searchBlockHidden}`}
+        >
           <img className={styles.searchIcon} src="/img/search.svg" alt="" width={18} height={18} />
 
           <input

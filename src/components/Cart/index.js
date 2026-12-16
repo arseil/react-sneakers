@@ -4,7 +4,7 @@ import { useContext, useState } from 'react';
 import { AppContext } from '../../contexts/AppContext';
 import { Info } from '../Info';
 
-export function Cart({ removeFromCart, checkout, isCheckingOut }) {
+export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
   const { cartItems, onCartClose, subtotal, tax, total } = useContext(AppContext);
   const [isOrderSuccess, setIsOrderSuccess] = useState(false);
   const [orderId, setOrderId] = useState(null);
@@ -19,7 +19,10 @@ export function Cart({ removeFromCart, checkout, isCheckingOut }) {
   };
 
   return (
-    <div className={cartStyles.overlay} onClick={onCartClose}>
+    <div
+      className={`${cartStyles.overlay} ${!isCartOpen && cartStyles.overlayHidden}`}
+      onClick={onCartClose}
+    >
       <div className={cartStyles.cart} onClick={e => e.stopPropagation()}>
         <div className={cartStyles.cartHeader}>
           <h2 className={cartStyles.cartTitle}>Корзина</h2>

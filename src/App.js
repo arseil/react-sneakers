@@ -75,14 +75,13 @@ export function App() {
       <ErrorToast key={errorToast.id} message={errorToast.message} />
 
       <div className={styles.wrapper}>
-        {isCartOpen && (
-          <Cart
-            onCartClose={onCartClose}
-            removeFromCart={removeFromCart}
-            checkout={checkout}
-            isCheckingOut={isCheckingOut}
-          />
-        )}
+        <Cart
+          onCartClose={onCartClose}
+          removeFromCart={removeFromCart}
+          checkout={checkout}
+          isCheckingOut={isCheckingOut}
+          isCartOpen={isCartOpen}
+        />
 
         <Header toggleCart={toggleCart} favoriteCount={favoriteIds.length} />
 
