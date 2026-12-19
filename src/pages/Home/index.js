@@ -3,6 +3,8 @@ import { Card } from '../../components/Card';
 import styles from './Home.module.scss';
 import { SkeletonLoader } from '../../components/SkeletonLoader';
 import { AppContext } from '../../contexts/AppContext';
+import { PromoSlider } from '../../components/PromoSlider';
+import { promoSlides } from '../../components/PromoSlider/mockData';
 
 export function Home({ addToCart, isFavorite, toggleFavorite }) {
   const { sneakers } = useContext(AppContext);
@@ -18,6 +20,8 @@ export function Home({ addToCart, isFavorite, toggleFavorite }) {
 
   return (
     <main className={styles.content}>
+      <PromoSlider slides={promoSlides} onAddToCart={addToCart} />
+
       <div className={styles.catalogHeader}>
         <h1 className={styles.catalogTitle}>
           {searchValue ? `Поиск по запросу: "${searchValue}"` : 'Все кроссовки'}

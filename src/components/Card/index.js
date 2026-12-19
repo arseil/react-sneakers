@@ -52,7 +52,7 @@ export function Card({ title, price, imageUrl, id, addToCart, isFavorite, toggle
       <div className={styles.cardFooter}>
         <div className={styles.priceBlock}>
           <span className={styles.priceLabel}>Цена:</span>
-          <b className={styles.priceValue}>{price} руб.</b>
+          <b className={styles.priceValue}>{price} $</b>
         </div>
 
         <button

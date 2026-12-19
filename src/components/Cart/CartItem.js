@@ -7,7 +7,7 @@ export function CartItem({ title, price, imageUrl, id, removeFromCart }) {
 
       <div className={styles.details}>
         <h5 className={styles.title}>{title}</h5>
-        <span className={styles.price}>{price} руб.</span>
+        <span className={styles.price}>{price} $</span>
       </div>
 
       <button

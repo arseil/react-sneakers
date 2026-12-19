@@ -9,19 +9,25 @@ export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
   const [isOrderSuccess, setIsOrderSuccess] = useState(false);
   const [orderId, setOrderId] = useState(null);
 
+  const closeCart = () => {
+    setIsOrderSuccess(false);
+    setOrderId(null);
+    onCartClose();
+  };
+
   const onCheckout = async () => {
     const id = await checkout();
 
-    if (id) {
-      setOrderId(id);
-      setIsOrderSuccess(true);
-    }
+    if (id == null) return;
+
+    setOrderId(id);
+    setIsOrderSuccess(true);
   };
 
   return (
     <div
       className={`${cartStyles.overlay} ${!isCartOpen && cartStyles.overlayHidden}`}
-      onClick={onCartClose}
+      onClick={closeCart}
     >
       <div className={cartStyles.cart} onClick={e => e.stopPropagation()}>
         <div className={cartStyles.cartHeader}>
@@ -30,7 +36,7 @@ export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
           <button
             type="button"
             className={cartStyles.closeButton}
-            onClick={onCartClose}
+            onClick={closeCart}
             aria-label="Закрыть корзину"
           >
             <img src="/img/btn-remove.svg" alt="" width={32} height={32} />
@@ -43,6 +49,7 @@ export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
             description={`Ваш заказ #${orderId} скоро будет передан курьерской доставке`}
             imageUrl={'img/complite-order.svg'}
             type={'COMPLITE_ORDER'}
+            onBack={closeCart}
           />
         ) : cartItems.length > 0 ? (
           <>
@@ -64,19 +71,19 @@ export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Товары:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{subtotal || '0.00'} руб.</b>
+                  <b>{subtotal} $</b>
                 </li>
 
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Налог 5%:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{tax} руб.</b>
+                  <b>{tax} $</b>
                 </li>
 
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Итого:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{total || '0.00'} руб.</b>
+                  <b>{total} $</b>
                 </li>
               </ul>
 
@@ -100,6 +107,7 @@ export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
             title={'Корзина пустая'}
             description={'Добавьте хотя бы одну пару кроссовок, чтобы сделать заказ.'}
             imageUrl={'img/empty-cart.svg'}
+            onBack={closeCart}
           />
         )}
       </div>

@@ -23,7 +23,7 @@ export function Header({ toggleCart }) {
         <button type="button" className={styles.cartButton} onClick={toggleCart}>
           <img className={styles.cartIcon} src="/img/cart.svg" alt="" width={18} height={18} />
 
-          <span>{subtotal || '0.00'} руб.</span>
+          <span>{subtotal} $</span>
         </button>
         <Link to="/favorites">
           <img

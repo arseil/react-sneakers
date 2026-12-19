@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+import { Info } from '../../components/Info';
 import { useOrders } from '../../hooks/useOrders';
 
 import styles from './Orders.module.scss';
@@ -24,10 +26,15 @@ const statusStyles = {
   cancelled: styles.statusCancelled,
 };
 
-const formatPrice = value => `${priceFormatter.format(Number(value))} руб.`;
+const formatPrice = value => `${priceFormatter.format(Number(value))} $`;
 
 export function Orders() {
   const { orders, isLoading, error } = useOrders();
+  const navigate = useNavigate();
+
+  const onBack = () => {
+    navigate('/');
+  };
 
   return (
     <main className={styles.content}>
@@ -92,10 +99,12 @@ export function Orders() {
           ))}
         </div>
       ) : (
-        <div className={styles.emptyState}>
-          <h2>Заказов пока нет</h2>
-          <p>Оформите первый заказ, и он появится здесь.</p>
-        </div>
+        <Info
+          title={'Заказов пока нет'}
+          description={'Оформите первый заказ, и он появится здесь.'}
+          imageUrl={'img/smile_orders.png'}
+          onBack={onBack}
+        />
       )}
     </main>
   );

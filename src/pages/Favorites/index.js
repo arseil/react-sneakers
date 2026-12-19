@@ -3,10 +3,18 @@ import { Card } from '../../components/Card';
 
 import styles from './Favorites.module.scss';
 import { AppContext } from '../../contexts/AppContext';
+import { Info } from '../../components/Info';
+import { useNavigate } from 'react-router-dom';
 
 export function Favorites({ isLoading, addToCart, isFavorite, toggleFavorite }) {
   const { sneakers, favoriteIds } = useContext(AppContext);
   const favoriteSneakers = sneakers.filter(item => favoriteIds.includes(item.id));
+
+  const navigate = useNavigate();
+
+  const onBack = () => {
+    navigate('/');
+  };
 
   return (
     <main className={styles.content}>
@@ -30,7 +38,12 @@ export function Favorites({ isLoading, addToCart, isFavorite, toggleFavorite }) 
           ))}
         </div>
       ) : (
-        <div className={styles.emptyState}>В избранном пока нет товаров</div>
+        <Info
+          title={'В избранном пока нет товаров'}
+          description={'Вы не добавляли товары в избранное'}
+          imageUrl={'img/smile_favorites.png'}
+          onBack={onBack}
+        />
       )}
     </main>
   );
