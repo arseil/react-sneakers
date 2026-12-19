@@ -1,0 +1,48 @@
+.content {
+  flex: 1;
+  display: flex;
+  padding: 40px;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 200px;
+  color: #777;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .cards {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .content {
+    padding: 20px 16px;
+  }
+}

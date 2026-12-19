@@ -1,8 +1,13 @@
-import { useState } from 'react';
-import { Card } from '../Card';
-import styles from './Catalog.module.scss';
+import { useContext, useState } from 'react';
+import { Card } from '../../components/Card';
+import styles from './Home.module.scss';
+import { SkeletonLoader } from '../../components/SkeletonLoader';
+import { AppContext } from '../../contexts/AppContext';
+import { PromoSlider } from '../../components/PromoSlider';
+import { promoSlides } from '../../components/PromoSlider/mockData';
 
-export function Catalog({ sneakers, addToCart, isFavorite, toggleFavorite }) {
+export function Home({ addToCart, isFavorite, toggleFavorite }) {
+  const { sneakers } = useContext(AppContext);
   const [searchValue, setSearchValue] = useState('');
 
   const filteredSneakers = sneakers.filter(item =>
@@ -15,12 +20,16 @@ export function Catalog({ sneakers, addToCart, isFavorite, toggleFavorite }) {
 
   return (
     <main className={styles.content}>
+      <PromoSlider slides={promoSlides} onAddToCart={addToCart} />
+
       <div className={styles.catalogHeader}>
         <h1 className={styles.catalogTitle}>
           {searchValue ? `Поиск по запросу: "${searchValue}"` : 'Все кроссовки'}
         </h1>
 
-        <div className={styles.searchBlock}>
+        <div
+          className={`${styles.searchBlock} ${!filteredSneakers.length && styles.searchBlockHidden}`}
+        >
           <img className={styles.searchIcon} src="/img/search.svg" alt="" width={18} height={18} />
 
           <input
@@ -64,10 +73,10 @@ export function Catalog({ sneakers, addToCart, isFavorite, toggleFavorite }) {
               toggleFavorite={toggleFavorite}
             />
           ))
+        ) : searchValue ? (
+          <div className={styles.emptyState}>Ничего не найдено</div>
         ) : (
-          <div className={styles.emptyState}>
-            {searchValue ? 'Ничего не найдено' : 'Товаров пока нет'}
-          </div>
+          [...Array(10)].map((_, index) => <SkeletonLoader key={index} />)
         )}
       </div>
     </main>

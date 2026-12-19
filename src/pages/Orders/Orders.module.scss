@@ -1,0 +1,191 @@
+.content {
+  flex: 1;
+  display: flex;
+  padding: 40px;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.count {
+  color: #777;
+  font-size: 14px;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order {
+  padding: 24px;
+  border: 1px solid #eaeaea;
+  border-radius: 18px;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.orderNumber {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.orderDate {
+  color: #999;
+  font-size: 13px;
+}
+
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.statusCreated {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.statusCompleted {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.statusCancelled {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.orderItems {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.itemImage {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.itemPrice {
+  color: #777;
+  font-size: 13px;
+}
+
+.orderSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  margin: 20px 0 0 auto;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+
+  span {
+    color: #777;
+  }
+}
+
+.grandTotal {
+  padding-top: 12px;
+  border-top: 1px solid #eaeaea;
+  font-size: 16px;
+
+  b {
+    color: #9dd558;
+    font-size: 18px;
+  }
+}
+
+.emptyState,
+.errorState {
+  padding: 60px 20px;
+  text-align: center;
+  color: #777;
+}
+
+.emptyState h2 {
+  margin: 0 0 10px;
+  color: #333;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+.errorState {
+  color: #dc2626;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .order {
+    padding: 16px;
+  }
+
+  .orderHeader {
+    align-items: flex-start;
+  }
+
+  .orderNumber {
+    font-size: 17px;
+  }
+
+  .orderSummary {
+    width: 100%;
+  }
+}

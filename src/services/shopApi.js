@@ -1,3 +1,4 @@
+import { calculateOrderSummary } from '../utils/calculateOrderSummary';
 import { supabase } from './supabaseClient';
 
 export const getSneakers = async signal => {
@@ -89,4 +90,54 @@ export const removeFavorite = async productId => {
   if (error) {
     throw error;
   }
+};
+
+export const createOrder = async cartItems => {
+  const items = cartItems.map(item => ({
+    productId: item.productId,
+    title: item.title,
+    price: Number(item.price),
+    imageUrl: item.imageUrl,
+  }));
+
+  const { subtotal, tax, total } = calculateOrderSummary(cartItems);
+
+  const { data, error } = await supabase
+    .from('orders')
+    .insert({
+      items,
+      subtotal,
+      tax,
+      total,
+    })
+    .select('id')
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return data.id;
+};
+
+export const clearCart = async () => {
+  const { error } = await supabase.from('cart').delete().gt('id', 0);
+
+  if (error) {
+    throw error;
+  }
+};
+
+export const getOrders = async signal => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('id, items, subtotal, tax, total, status, created_at')
+    .order('created_at', { ascending: false })
+    .abortSignal(signal);
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
 };

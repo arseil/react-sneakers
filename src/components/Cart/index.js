@@ -1,11 +1,34 @@
 import { CartItem } from './CartItem';
 import cartStyles from './Cart.module.scss';
+import { useContext, useState } from 'react';
+import { AppContext } from '../../contexts/AppContext';
+import { Info } from '../Info';
 
-export function Cart({ onCartClose, cartItems, removeFromCart, total }) {
-  const tax = (total * 0.05).toFixed(2);
+export function Cart({ removeFromCart, checkout, isCheckingOut, isCartOpen }) {
+  const { cartItems, onCartClose, subtotal, tax, total } = useContext(AppContext);
+  const [isOrderSuccess, setIsOrderSuccess] = useState(false);
+  const [orderId, setOrderId] = useState(null);
+
+  const closeCart = () => {
+    setIsOrderSuccess(false);
+    setOrderId(null);
+    onCartClose();
+  };
+
+  const onCheckout = async () => {
+    const id = await checkout();
+
+    if (id == null) return;
+
+    setOrderId(id);
+    setIsOrderSuccess(true);
+  };
 
   return (
-    <div className={cartStyles.overlay} onClick={onCartClose}>
+    <div
+      className={`${cartStyles.overlay} ${!isCartOpen && cartStyles.overlayHidden}`}
+      onClick={closeCart}
+    >
       <div className={cartStyles.cart} onClick={e => e.stopPropagation()}>
         <div className={cartStyles.cartHeader}>
           <h2 className={cartStyles.cartTitle}>Корзина</h2>
@@ -13,14 +36,22 @@ export function Cart({ onCartClose, cartItems, removeFromCart, total }) {
           <button
             type="button"
             className={cartStyles.closeButton}
-            onClick={onCartClose}
+            onClick={closeCart}
             aria-label="Закрыть корзину"
           >
             <img src="/img/btn-remove.svg" alt="" width={32} height={32} />
           </button>
         </div>
 
-        {cartItems.length > 0 ? (
+        {isOrderSuccess ? (
+          <Info
+            title={'Заказ оформлен!'}
+            description={`Ваш заказ #${orderId} скоро будет передан курьерской доставке`}
+            imageUrl={'img/complite-order.svg'}
+            type={'COMPLITE_ORDER'}
+            onBack={closeCart}
+          />
+        ) : cartItems.length > 0 ? (
           <>
             <div className={cartStyles.cartItems}>
               {cartItems.map(item => (
@@ -38,49 +69,46 @@ export function Cart({ onCartClose, cartItems, removeFromCart, total }) {
             <div className={cartStyles.cartFooter}>
               <ul className={cartStyles.cartSummaryList}>
                 <li className={cartStyles.cartSummaryRow}>
-                  <span>Итого:</span>
+                  <span>Товары:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{total || '0.00'} руб.</b>
+                  <b>{subtotal} $</b>
                 </li>
 
                 <li className={cartStyles.cartSummaryRow}>
                   <span>Налог 5%:</span>
                   <div className={cartStyles.cartSummaryDivider}></div>
-                  <b>{tax} руб.</b>
+                  <b>{tax} $</b>
+                </li>
+
+                <li className={cartStyles.cartSummaryRow}>
+                  <span>Итого:</span>
+                  <div className={cartStyles.cartSummaryDivider}></div>
+                  <b>{total} $</b>
                 </li>
               </ul>
 
-              <button className={`${cartStyles.button} ${cartStyles.checkoutButton}`}>
-                <span>Оформить заказ</span>
-                <img src="/img/arrow.svg" alt="arrow" className={cartStyles.checkoutArrow} />
+              <button
+                type="button"
+                className={`${cartStyles.button} ${cartStyles.checkoutButton}`}
+                onClick={onCheckout}
+                disabled={isCheckingOut}
+                aria-busy={isCheckingOut}
+              >
+                <span>{isCheckingOut ? 'Оформляем заказ...' : 'Оформить заказ'}</span>
+
+                {!isCheckingOut && (
+                  <img src="/img/arrow.svg" alt="arrow" className={cartStyles.checkoutArrow} />
+                )}
               </button>
             </div>
           </>
         ) : (
-          <div className={cartStyles.cartEmptyWrap}>
-            <div className={cartStyles.cartEmpty}>
-              <img
-                className={cartStyles.cartEmptyImage}
-                width="120px"
-                src="img/empty-cart.jpg"
-                alt="Empty"
-              />
-
-              <h2 className={cartStyles.cartEmptyTitle}>Корзина пустая</h2>
-
-              <p className={cartStyles.cartEmptyDescription}>
-                Добавьте хотя бы одну пару кроссовок, чтобы сделать заказ.
-              </p>
-
-              <button
-                onClick={onCartClose}
-                className={`${cartStyles.button} ${cartStyles.backButton}`}
-              >
-                <img src="img/arrow.svg" alt="Arrow" className={cartStyles.backArrow} />
-                Вернуться назад
-              </button>
-            </div>
-          </div>
+          <Info
+            title={'Корзина пустая'}
+            description={'Добавьте хотя бы одну пару кроссовок, чтобы сделать заказ.'}
+            imageUrl={'img/empty-cart.svg'}
+            onBack={closeCart}
+          />
         )}
       </div>
     </div>
